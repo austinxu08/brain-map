@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Mind Under Construction</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e6edee;--ink:#12262d;--mut:#4d646b;--card:#f4f8f8;--edge:#12262d;--sat:48%;--lit:68%;--lit-on:54%;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--ink:#e3edee;--mut:#9ab0b6;--card:#16262c;--edge:#e3edee;--sat:42%;--lit:36%;--lit-on:52%;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--ink:#e3edee;--mut:#9ab0b6;--card:#16262c;--edge:#e3edee;--sat:42%;--lit:36%;--lit-on:52%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;line-height:1.65;font-size:1.05rem}
+main{max-width:780px;margin:0 auto;padding:32px 18px 64px}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 .6rem;letter-spacing:-.01em}
+h2.sec{font-size:1.5rem;margin:2.6rem 0 .6rem}
+.sub{color:var(--mut);font-style:italic;margin:0 0 1.2rem;max-width:36em}
+.intro{max-width:38em;margin:0 0 1rem}
+.cap{color:var(--mut);font-size:.95rem;max-width:40em;margin:.2rem 0 0}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.reg{fill:hsl(var(--h) var(--sat) var(--lit));stroke:var(--bg);stroke-width:3;cursor:pointer;transition:fill .25s}
+.reg.solid{stroke:var(--edge);stroke-width:2.5}
+.reg:hover{fill:hsl(var(--h) var(--sat) calc(var(--lit-on) + 8%))}
+.reg.on{fill:hsl(var(--h) calc(var(--sat) + 12%) var(--lit-on))}
+.reg.gap{fill:hsl(250 40% 60% / .12);stroke:var(--ink);stroke-dasharray:8 6;stroke-width:3}
+.reg.gap:hover,.reg.gap.on{fill:hsl(250 40% 60% / .32)}
+.reg.gap.ready{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.2}}
+@media (prefers-reduced-motion:reduce){.reg.gap.ready{animation:none}.reg{transition:none}}
+.fold{fill:none;stroke:var(--edge);stroke-width:1.8;stroke-linecap:round;opacity:.42;pointer-events:none}
+.outline{fill:none;stroke:var(--edge);stroke-width:3.2;pointer-events:none}
+.lead{stroke:var(--edge);stroke-width:1.6;fill:none;opacity:.65;pointer-events:none}
+.dot{fill:var(--ink);pointer-events:none}
+.lbl{fill:var(--ink);font-size:26px;cursor:pointer;outline:none}
+.lbl.on{font-weight:700}
+.lbl:hover,.lbl:focus-visible{text-decoration:underline}
+.lbl.it{font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 .4rem;padding:0;list-style:none}
+.chips button{font:inherit;font-size:.9rem;color:var(--ink);background:transparent;border:2px solid var(--edge);border-radius:999px;padding:4px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chips button:focus-visible{outline:3px solid var(--mut);outline-offset:2px}
+.count{margin:.4rem 0 1.2rem;color:var(--mut);font-size:.95rem;min-height:1.6em}
+#panel{background:var(--card);border:2px solid var(--edge);border-radius:4px 24px 4px 24px;padding:24px 26px;min-height:180px}
+#panel h3{margin:0 0 1rem;font-size:1.5rem;line-height:1.2}
+#panel .blk{margin:0 0 1.1rem;padding-left:14px;border-left:4px solid hsl(var(--ph,200) 50% 52%)}
+#panel .blk:last-child{margin-bottom:0}
+#panel .lab{display:block;font-weight:700;margin-bottom:.15rem}
+#panel p{margin:0;max-width:38em}
+ul.q{padding-left:1.2rem;max-width:38em}
+ul.q li{margin:0 0 .8rem}
+.end{max-width:38em}
+</style>
+</head>
+<body>
+<main>
+<h1>A Mind Under Construction</h1>
+<p class="sub">An atlas drawn by a student who is still learning to listen.</p>
+<p class="intro">One question keeps pulling me forward: how does a brain, which is built from cells and electrical signals, become a person with moods, habits, fears, and hopes, and when that process struggles, what actually helps? This map shows where that question came from, one region at a time, starting with the places I have already been.</p>
+
+<h2 class="sec">The map</h2>
+<svg viewBox="0 0 780 400" role="group" aria-label="Side view of a brain with eight labeled regions">
+<defs>
+<clipPath id="cer"><path d="M62 235C48 160 100 80 190 55C270 30 380 28 455 60C525 90 570 150 572 215C572 255 548 285 515 295L470 300C440 330 380 345 320 342C270 340 235 322 210 300C175 305 130 290 100 270C80 258 66 248 62 235Z"/></clipPath>
+<clipPath id="cb"><path d="M398 312C420 296 500 292 548 304C582 318 572 362 536 376C494 392 430 386 406 360C392 344 390 326 398 312Z"/></clipPath>
+</defs>
+<g transform="translate(150 14) scale(.82)">
+<g id="gBack"></g>
+<g clip-path="url(#cb)">
+<path class="fold" d="M395 328C450 316 520 318 585 330"/>
+<path class="fold" d="M395 343C450 333 520 336 585 346"/>
+<path class="fold" d="M400 358C455 350 515 352 580 362"/>
+<path class="fold" d="M410 373C460 367 515 368 570 376"/>
+</g>
+<g id="gReg" clip-path="url(#cer)"></g>
+<g clip-path="url(#cer)">
+<path class="fold" d="M85 200C105 178 128 198 150 176S192 158 218 172S256 150 280 128"/>
+<path class="fold" d="M72 238C98 222 124 242 150 224S192 214 218 228"/>
+<path class="fold" d="M118 112C140 128 165 102 190 120S236 96 262 110S300 92 322 72"/>
+<path class="fold" d="M150 72C158 98 190 82 204 104S238 128 262 124"/>
+<path class="fold" d="M92 150C112 140 120 120 142 126"/>
+<path class="fold" d="M100 262C130 250 150 268 178 256"/>
+<path class="fold" d="M362 40C348 90 374 125 354 175"/>
+<path class="fold" d="M385 55C372 100 392 140 372 190"/>
+<path class="fold" d="M418 72C430 98 410 114 428 138S448 150 438 178"/>
+<path class="fold" d="M448 60C455 90 438 110 452 140"/>
+<path class="fold" d="M500 96C516 122 496 144 519 164S532 200 516 226"/>
+<path class="fold" d="M540 130C552 152 544 178 556 202"/>
+<path class="fold" d="M490 250C510 240 520 262 545 250"/>
+<path class="fold" d="M215 306C245 291 270 311 300 296S345 306 375 291S420 301 445 286"/>
+<path class="fold" d="M240 326C272 314 300 331 335 320S395 326 430 312"/>
+</g>
+<path class="outline" d="M62 235C48 160 100 80 190 55C270 30 380 28 455 60C525 90 570 150 572 215C572 255 548 285 515 295L470 300C440 330 380 345 320 342C270 340 235 322 210 300C175 305 130 290 100 270C80 258 66 248 62 235Z"/>
+<g id="gLab"></g>
+</g>
+</svg>
+<p class="cap">Each theme sits roughly where it fits in the real brain, so the frontal lobe, which handles planning, holds the part of my story that is still ahead, the temporal lobe, which is central to memory, holds my time learning about dementia, and the cerebellum, which coordinates movement, holds my sports, while the deep inner region is where emotion lives.</p>
+
+<ul class="chips" id="chips" aria-label="Regions"></ul>
+<p class="count" id="count" aria-live="polite">Seven regions are drawn and one is still blank. Tap a region, a label, or a button to read it.</p>
+
+<section id="panel" aria-live="polite">
+<h3>How to read this</h3>
+<div class="blk" style="--ph:200"><span class="lab">What each region holds</span><p>Something I did, something I noticed about brains or behavior, and a question it left me with.</p></div>
+<div class="blk" style="--ph:250"><span class="lab">The dashed region</span><p>The part I have not drawn yet, and the reason I want to study this field.</p></div>
+</section>
+
+<h2 class="sec">Questions I carry</h2>
+<ul class="q">
+<li>I want to understand how circuits, stress, sleep, and lived experience combine to shape mood, thinking, and behavior in the same person over time.</li>
+<li>I wonder why two people with the same diagnosis, or even the same brain scan, can end up living such different lives.</li>
+<li>I hope to learn how we can treat behavior as information about what a mind needs, and how we can get care to people before they reach a crisis.</li>
+</ul>
+
+<h2 class="sec">Why mental health</h2>
+<div class="end">
+<p>Neuroscience taught me how the brain works, and working with children, families, and patients taught me what it actually means to live with one, so mental health feels like the place where those two lessons finally meet and where careful science can become real relief for someone.</p>
+<p>I grew up around many people who looked fine from the outside, and I have learned how often that is not the whole story, so I hope to spend my career helping make sure that no one has to prove they are struggling before someone is willing to listen.</p>
+</div>
+</main>
+
+<script>
+var L=["What I did","What I noticed","What I still ask"];
+var R=[
+{s:"Unmapped",t:"The Frontal Region, not yet mapped",h:250,gap:1,ax:150,ay:165,lx:24,ly:165,side:"l",d:"M-20 -20L350 -20L340 32C325 90 318 150 285 215L180 272L190 420L-20 420Z",l:["What I hope to study","What I hope to build","What I need"],p:[
+"Over the next few years I hope to study neuroscience and psychology in real depth and to take part in research on mood, thinking, and behavior, so that I can better understand how the brain’s wiring and a person’s surroundings come together to make some people resilient and others more vulnerable.",
+"Alongside that, I would like to build support that reaches caregivers as well as children, and to explore how responsibly designed data tools could help clinicians follow up with patients, notice early warning signs, and reach communities with far fewer resources, always with the belief that technology should extend what a caring person can do rather than take that person’s place.",
+"None of this will happen alone, so what I need most are good mentors, honest feedback, and enough room to make mistakes while I learn, which is why this region is left blank on purpose and why I want to draw it carefully."]},
+{s:"Lab",t:"The Lab",h:200,ax:528,ay:160,lx:598,ly:165,side:"r",d:"M472 -20L462 50C455 110 440 170 425 218L455 330L455 420L700 420L700 -20Z",p:[
+"I spent time in a cancer research lab, where I grew cells, ran protein assays, and used PCR to measure what the cells were doing, and where every result had to be repeated and checked before anyone was willing to trust it.",
+"What I noticed was that a cell either showed a marker or it did not, and that kind of clarity taught me to respect evidence and to be honest about the limits of what I actually know.",
+"Even so, I kept wondering what a clean answer in a dish leaves out about the person who is living with the illness every day."]},
+{s:"Wondering",t:"The Wondering",h:265,ax:436,ay:100,lx:598,ly:105,side:"r",d:"M402 -20L472 -20L462 50C455 110 440 170 425 218L335 212C365 150 375 90 392 32Z",p:[
+"When I moved into neuroscience research, I spent months cleaning and analyzing data in R and Python, looking for patterns in how brain activity and behavior relate to one another.",
+"Almost nothing about it was clean, because signals overlapped and people varied so much that the same pattern could mean very different things in different minds, and behind every row of data there was someone with an ordinary daily life that the numbers could only partly describe.",
+"It left me asking why people with similar brain measures can live such different lives, and how stress, sleep, relationships, and biology all combine to shape the way someone feels and acts."]},
+{s:"Quiet Room",t:"The Quiet Room",h:150,ax:270,ay:262,lx:24,ly:262,side:"l",ell:1,p:[
+"Together with a few friends, I helped start a small nonprofit supporting children with autism, where we ran sessions, spent time talking with families, and slowly figured out what actually helped.",
+"I came to see behavior as a form of communication: a child who seemed withdrawn was often simply overwhelmed, and a small change in the room, the pace, or the person beside them could transform the whole afternoon, while the parents carried an enormous amount of weight that very few people ever asked them about.",
+"That made me curious about how we can read behavior as information about what a brain needs rather than as a problem to be fixed, and about how we can look after the whole family and not only the child."]},
+{s:"Ice and Mat",t:"The Ice and the Mat",h:15,ax:500,ay:345,lx:598,ly:350,side:"r",back:1,d:"M398 312C420 296 500 292 548 304C582 318 572 362 536 376C494 392 430 386 406 360C392 344 390 326 398 312Z",p:[
+"I play hockey, train jiu-jitsu, and lift weights, which has meant years of early mornings, frustrating losses, and slow, steady improvement that I only noticed when I looked back.",
+"Along the way I saw how much sleep, exercise, stress, and focus change the way I think and feel, and I learned that staying calm under pressure is a skill that can be trained in much the same way a physical movement can.",
+"I still wonder how movement, routine, and recovery protect the mind, and how that knowledge could be used to prevent distress rather than only responding to it after it has appeared."]},
+{s:"Far Clinic",t:"The Far Clinic",h:35,ax:410,ay:405,lx:24,ly:410,side:"l",back:1,d:"M388 330C382 360 386 390 390 425L430 425C428 390 430 360 438 330Z",p:[
+"I spent time in a clinical operations role overseas, where I helped in whatever ways I could and mostly watched how care gets organized when resources are stretched thin.",
+"Anxiety, grief, and exhaustion seemed to sit underneath many of the visits, yet mental health was rarely on the schedule, and stigma, distance, and scarcity often decided who received help long before any diagnosis was considered.",
+"It made me ask how culture shapes the way distress is expressed and noticed, and what it would take for care to reach people early, before a difficult period becomes a crisis."]},
+{s:"Long Goodbye",t:"The Long Goodbye",h:330,ax:255,ay:312,lx:24,ly:335,side:"l",d:"M190 420L180 272L285 215L335 212L425 218L455 330L455 420Z",p:[
+"I spent time learning about what happens in the brain, and inside a family, as memory changes with dementia, and I tried to understand it as something that affects far more than recall.",
+"Mood, personality, and behavior can all shift as the disease progresses, and families often grieve while their loved one is still in the room, which showed me how tightly memory, emotion, and a person’s sense of self are tied together.",
+"I keep returning to how memory, identity, and emotion depend on one another, and to how we can better support the people around someone as that person slowly changes."]},
+{s:"Workshop",t:"The Workshop",h:175,ax:366,ay:75,lx:598,ly:45,side:"r",d:"M350 -20L402 -20L392 32C375 90 365 150 335 212L285 215C318 150 325 90 340 32Z",p:[
+"I built automation tools in Python that saved people many hours of repetitive work, and that experience gave me a practical feel for how small improvements in process can free people up for the work that matters most.",
+"What I took from it is that good intentions need good structure, because many caring people are held back by limited time, mountains of paperwork, and tools that simply do not talk to each other.",
+"So I ask whether carefully designed and responsibly used data tools could help clinicians follow up with patients, spot early warning signs, and reach more people, while keeping the human being at the center of the care."]}
+];
+var NS="http://www.w3.org/2000/svg";
+function mk(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
+var gBack=document.getElementById("gBack"),gReg=document.getElementById("gReg"),gLab=document.getElementById("gLab");
+var panel=document.getElementById("panel"),count=document.getElementById("count"),cl=document.getElementById("chips");
+var chips=[],seen={},shapes=[];
+R.forEach(function(r,i){
+  var cls="reg"+(r.gap?" gap":"")+(r.back?" solid":"");
+  var sh=r.ell?mk("ellipse",{cx:300,cy:262,rx:58,ry:30,transform:"rotate(-12 300 262)","class":cls},gReg):mk("path",{d:r.d,"class":cls},r.back?gBack:gReg);
+  sh.style.setProperty("--h",r.h);sh.setAttribute("data-i",i);sh.setAttribute("aria-hidden","true");
+  sh.addEventListener("click",function(){pick(i)});shapes.push(sh);
+  var lx=r.lx+(r.side==="l"?6:-6);
+  mk("line",{x1:r.ax,y1:r.ay,x2:lx,y2:r.ly,"class":"lead"},gLab);
+  mk("circle",{cx:r.ax,cy:r.ay,r:5,"class":"dot"},gLab);
+  var tx=mk("text",{x:r.lx,y:r.ly+9,"text-anchor":r.side==="l"?"end":"start","class":"lbl"+(r.gap?" it":""),tabindex:0,role:"button","aria-label":r.t,"data-i":i},gLab);
+  tx.textContent=r.s;
+  tx.addEventListener("click",function(){pick(i)});
+  tx.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i)}});
+  var li=document.createElement("li"),b=document.createElement("button");
+  b.type="button";b.textContent=i==0?"The unmapped region":r.t;b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",function(){pick(i)});
+  li.appendChild(b);cl.appendChild(li);chips.push(b);
+});
+gReg.appendChild(shapes[3]);gReg.appendChild(shapes[0]);
+function pick(i){
+  document.querySelectorAll("[data-i]").forEach(function(e){e.classList.toggle("on",+e.getAttribute("data-i")===i)});
+  chips.forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+  var r=R[i],labs=r.l||L;
+  panel.innerHTML="";
+  var h=document.createElement("h3");h.textContent=r.t;panel.appendChild(h);
+  r.p.forEach(function(txt,k){
+    var d=document.createElement("div"),s=document.createElement("span"),p=document.createElement("p");
+    d.className="blk";d.style.setProperty("--ph",r.h);
+    s.className="lab";s.textContent=labs[k];p.textContent=txt;
+    d.appendChild(s);d.appendChild(p);panel.appendChild(d);
+  });
+  if(i>0)seen[i]=1;
+  var n=Object.keys(seen).length;
+  if(n>=7){count.textContent="All seven regions read. The last one is still blank, and I hope to draw it with good guidance.";shapes[0].classList.add("ready")}
+  else count.textContent=n+" of 7 regions read.";
+  panel.scrollIntoView({block:"nearest"});
+}
+</script>
+</body>
+</html>
